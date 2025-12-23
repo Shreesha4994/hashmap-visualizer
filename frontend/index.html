@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashMap Visualizer - In-Memory Key-Value Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🗂️ HashMap Visualizer</h1>
+            <p class="subtitle">Real-time In-Memory Key-Value Store with Collision Handling</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <h2>Control Panel</h2>
+                <div class="form-group">
+                    <input type="text" id="keyInput" placeholder="Enter key" />
+                    <input type="text" id="valueInput" placeholder="Enter value" />
+                </div>
+                <div class="button-group">
+                    <button id="setBtn" class="btn btn-primary">SET</button>
+                    <button id="getBtn" class="btn btn-secondary">GET</button>
+                    <button id="deleteBtn" class="btn btn-danger">DELETE</button>
+                    <button id="clearBtn" class="btn btn-warning">CLEAR ALL</button>
+                </div>
+                <div id="operationResult" class="result-message"></div>
+            </section>
+
+            <!-- Statistics Panel -->
+            <section class="stats-panel">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Load Factor</span>
+                        <span class="stat-value" id="loadFactor">0.0000</span>
+                        <div class="load-factor-bar">
+                            <div class="load-factor-fill" id="loadFactorFill"></div>
+                            <div class="threshold-marker" title="Rehash Threshold (0.75)"></div>
+                        </div>
+                        <span class="stat-note" id="loadFactorNote">Threshold: 0.75</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Entries</span>
+                        <span class="stat-value" id="totalEntries">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Capacity</span>
+                        <span class="stat-value" id="capacity">16</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Collisions</span>
+                        <span class="stat-value" id="collisions">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Operations</span>
+                        <span class="stat-value" id="operations">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rehash Count</span>
+                        <span class="stat-value" id="rehashCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Empty Buckets</span>
+                        <span class="stat-value" id="emptyBuckets">16</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Max Chain</span>
+                        <span class="stat-value" id="maxChain">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Until Rehash</span>
+                        <span class="stat-value" id="untilRehash">12</span>
+                        <span class="stat-note">entries remaining</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Next Rehash At</span>
+                        <span class="stat-value" id="nextRehash">12</span>
+                        <span class="stat-note">entries (→ 33 buckets)</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Rehashing Indicator -->
+        <div id="rehashIndicator" class="rehash-indicator">
+            <span>⚡ REHASHING IN PROGRESS...</span>
+        </div>
+
+        <!-- Hash Bucket Visualization -->
+        <section class="visualization-section">
+            <h2>Hash Bucket Structure</h2>
+            <div class="legend">
+                <span class="legend-item"><span class="legend-color empty"></span> Empty</span>
+                <span class="legend-item"><span class="legend-color low"></span> 1 Entry</span>
+                <span class="legend-item"><span class="legend-color medium"></span> 2-3 Entries</span>
+                <span class="legend-item"><span class="legend-color high"></span> 4+ Entries</span>
+            </div>
+            <div id="bucketsGrid" class="buckets-grid"></div>
+        </section>
+
+        <!-- Data Table -->
+        <section class="data-table-section">
+            <h2>All Key-Value Pairs</h2>
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Key</th>
+                            <th>Value</th>
+                            <th>Bucket Index</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody">
+                        <tr>
+                            <td colspan="4" class="no-data">No data yet. Add some key-value pairs to get started!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Connection Status -->
+        <div id="connectionStatus" class="connection-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
